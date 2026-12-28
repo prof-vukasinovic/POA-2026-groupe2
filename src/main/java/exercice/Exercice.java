@@ -3,9 +3,8 @@ package exercice;
 import java.util.List;
 
 /**
- * Un exercice, quel que soit son type. Le moteur ne connaît que cette classe :
- * ajouter un type d'exercice ne doit pas obliger à modifier le moteur.
- * Un exercice ne sait pas s'afficher : c'est le rôle des panneaux du package ui.
+
+ * Un exercice est affiche par les panneaux du package ui.
  * Un exercice mal écrit (par exemple un QCM sans bonne réponse) est quand même créé :
  * c'est estCoherent() qui le détecte, et ContenuNiveauxTest vérifie tous les vrais exercices.
  */
