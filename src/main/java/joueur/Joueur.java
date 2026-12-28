@@ -27,10 +27,7 @@ public class Joueur {
         this.invite = invite;
     }
 
-    /**
-     * Un joueur sans compte,
-     * il n'apparaît pas au classement et n'a pas de mot de passe.
-     */
+    // Un joueur sans compte, il n'apparaît pas au classement et n'a pas de mot de passe.
     static Joueur invite() {
         return new Joueur("Invité", "", true);
     }
@@ -47,10 +44,7 @@ public class Joueur {
         return !invite && this.motDePasse.equals(motDePasse);
     }
 
-    /**
-     * Retient le résultat d'un niveau. Un niveau réussi une fois le reste,
-     * même si on le rate en le rejouant.
-     */
+    // Retient le résultat d'un niveau. Un niveau réussi une fois le reste, même si on le rate en le rejouant.
     void enregistrer(int numeroNiveau, int points, boolean reussi) {
         if (points > getMeilleurScore(numeroNiveau)) {
             meilleursPoints.put(numeroNiveau, points);
@@ -68,13 +62,13 @@ public class Joueur {
         return numeroNiveau == 1 || aReussi(numeroNiveau - 1);
     }
 
-    /** 0 si le niveau n'a jamais été joué */
+    // 0 si le niveau n'a jamais été joué 
     public int getMeilleurScore(int numeroNiveau) {
         Integer points = meilleursPoints.get(numeroNiveau);
         return points == null ? 0 : points;
     }
 
-    /** Le score du classement : la somme des meilleurs scores de chaque niveau. */
+    // Le score du classement : la somme des meilleurs scores de chaque niveau. 
     public int getScoreTotal() {
         int total = 0;
         for (int points : meilleursPoints.values()) {
