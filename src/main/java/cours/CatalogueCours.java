@@ -23,7 +23,10 @@ public class CatalogueCours {
             return false;
         }
         for (Cours c : cours) {
-            if (c.getNotion().equalsIgnoreCase(nouveau.getNotion())) {return true;}
+            if (c.getNotion().equalsIgnoreCase(nouveau.getNotion())) {
+                LOG.error("La notion « {} » existe déjà",nouveau.getNotion());
+                return true;
+            }
         }
         cours.add(nouveau);
         LOG.debug("Cours « {} » ajouté, {} section(s)", nouveau.getNotion(), nouveau.getSections().size());

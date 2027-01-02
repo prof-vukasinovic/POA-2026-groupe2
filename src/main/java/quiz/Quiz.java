@@ -23,6 +23,6 @@ public class Quiz extends Serie {
 
     @Override
     public String getTitre() {
-        return "Quiz : " + getNotion();
+        return "Quiz : " + this.getNotion();
     }
 }
