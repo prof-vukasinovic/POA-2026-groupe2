@@ -23,6 +23,17 @@ public class Cours {
     }
 
     public boolean estCoherent() {
-        return !sections.isEmpty();
+        if (notion == null || notion.isBlank()) {
+            return false;
+        }
+        if (sections.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < sections.size(); i++) {
+            if (sections.get(i) == null) {
+                return false;
+            }
+        }
+        return true;
     }
 }

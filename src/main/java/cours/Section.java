@@ -1,5 +1,7 @@
 package cours;
 
+import java.util.Objects;
+
 /**
  * Un morceau de cours : un titre, une explication, et un exemple de code (vide s'il n'y en a pas).
  */
@@ -12,7 +14,7 @@ public class Section {
     public Section(String titre, String explication, String exemple) {
         this.titre = titre;
         this.explication = explication;
-        this.exemple = exemple;
+        this.exemple = Objects.requireNonNullElse(exemple, "");
     }
 
     public String getTitre() {
@@ -28,6 +30,6 @@ public class Section {
     }
 
     public boolean aUnExemple() {
-        return exemple != null && !exemple.isEmpty();
+        return !exemple.isBlank();
     }
 }

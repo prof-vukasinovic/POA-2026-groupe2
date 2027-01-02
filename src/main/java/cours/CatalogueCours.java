@@ -18,15 +18,12 @@ public class CatalogueCours {
 
     /** @return faux (et rien n'est ajouté) si un cours porte déjà sur cette notion, ou s'il est mal construit */
     public boolean ajouter(Cours nouveau) {
-        for (Cours existant : cours) {
-            if (existant.getNotion().equalsIgnoreCase(nouveau.getNotion())) {
-                LOG.error("Deux cours sur la notion « {} »", nouveau.getNotion());
-                return false;
-            }
-        }
         if (!nouveau.estCoherent()) {
             LOG.error("« {} » refusé : il est vide ou mal construit", nouveau.getNotion());
             return false;
+        }
+        for (Cours c : cours) {
+            if (c.getNotion().equalsIgnoreCase(nouveau.getNotion())) {return true;}
         }
         cours.add(nouveau);
         LOG.debug("Cours « {} » ajouté, {} section(s)", nouveau.getNotion(), nouveau.getSections().size());
