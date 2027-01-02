@@ -26,6 +26,6 @@ public class Niveau extends Serie {
 
     @Override
     public String getTitre() {
-        return "Niveau " + numero + " : " + getNotion();
+        return "Niveau " + numero + " : " + this.getNotion();
     }
 }
